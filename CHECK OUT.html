@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Order | OCTOPUS GYM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(13, 13, 13, 0.88), rgba(13, 13, 13, 0.94)),
+                        url('gym.jpg') center/cover no-repeat fixed;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .checkout-card {
+            background: #161616;
+            border: 1px solid #2a2a2a;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 480px;
+            padding: 35px;
+        }
+
+        .checkout-card h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .checkout-card h2 span {
+            color: #ff5500;
+        }
+
+        .summary-box {
+            background: #0d0d0d;
+            border: 1px solid #ff5500;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 22px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px solid #1f1f1f;
+            font-size: 0.95rem;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #2a2a2a;
+            font-weight: 700;
+            color: #ff5500;
+            font-size: 1.05rem;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            color: #a0a0a0;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            background: #0d0d0d;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 0.95rem;
+        }
+
+        .form-group select {
+            color: #ff5500;
+            font-weight: 700;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ff5500;
+        }
+
+        .card-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: #ff5500;
+            color: #ffffff;
+            border: none;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .btn-submit:hover {
+            background: #e04b00;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #a0a0a0;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            color: #ff5500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="checkout-card">
+        <h2>Complete <span>Order</span></h2>
+
+        <!-- ملخص الطلب (سواء باقة أو مكملات) -->
+        <div class="summary-box" id="order-summary"></div>
+
+        <form onsubmit="confirmPayment(event)">
+            <!-- قائمة الباقات تظهر فقط عند اختيار باقة اشتراك -->
+            <div class="form-group" id="plan-group">
+                <label for="plan-select">Selected Plan</label>
+                <select id="plan-select" onchange="updatePlanFromSelect()">
+                    <option value="Basic Plan" data-price="600 EGP / month">Basic Plan - 600 EGP / month</option>
+                    <option value="Pro Plan (3 Months)" data-price="1,500 EGP / 3 mos">Pro Plan (3 Months) - 1,500 EGP / 3 mos</option>
+                    <option value="Annual VIP Plan" data-price="4,500 EGP / year">Annual VIP Plan - 4,500 EGP / year</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="full-name">Full Name</label>
+                <input type="text" id="full-name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="01003573873" required>
+            </div>
+
+            <div class="form-group">
+                <label for="visa">Visa / Card Number</label>
+                <input type="text" id="visa" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" required>
+            </div>
+
+            <div class="card-row">
+                <div class="form-group">
+                    <label for="expiry">Expiry Date</label>
+                    <input type="text" id="expiry" maxlength="5" placeholder="MM/YY" required>
+                </div>
+                <div class="form-group">
+                    <label for="cvv">CVV</label>
+                    <input type="password" id="cvv" inputmode="numeric" maxlength="4" placeholder="123" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Confirm & Pay</button>
+        </form>
+
+        <a href="index.html" class="back-link">&larr; Back to Home</a>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const orderType = params.get('type');
+        const chosenPlan = params.get('plan');
+
+        const summaryBox = document.getElementById('order-summary');
+        const planGroup = document.getElementById('plan-group');
+        const planSelect = document.getElementById('plan-select');
+
+        const savedCart = JSON.parse(localStorage.getItem('gym_cart')) || [];
+
+        // الحالة 1: المستخدم قادم من سلة المكملات
+        if (orderType === 'supplements' && savedCart.length > 0) {
+            planGroup.style.display = 'none'; // إخفاء قائمة الباقات
+
+            let itemsHtml = '<div style="font-size:0.8rem; color:#a0a0a0; margin-bottom:8px;">Selected Supplements</div>';
+            let total = 0;
+
+            savedCart.forEach(item => {
+                total += item.price;
+                itemsHtml += `
+                    <div class="summary-row">
+                        <span>${item.name}</span>
+                        <strong>${item.price} EGP</strong>
+                    </div>
+                `;
+            });
+
+            itemsHtml += `
+                <div class="summary-total">
+                    <span>Total Amount</span>
+                    <span>${total} EGP</span>
+                </div>
+            `;
+            summaryBox.innerHTML = itemsHtml;
+
+        // الحالة 2: المستخدم قادم من باقات الاشتراك
+        } else {
+            if (chosenPlan) {
+                const normalized = chosenPlan.trim().toLowerCase();
+                for (const option of planSelect.options) {
+                    if (option.value.trim().toLowerCase().includes(normalized)) {
+                        option.selected = true;
+                        break;
+                    }
+                }
+            }
+            updatePlanFromSelect();
+        }
+
+        function updatePlanFromSelect() {
+            const selectedOption = planSelect.options[planSelect.selectedIndex];
+            summaryBox.innerHTML = `
+                <div class="summary-row">
+                    <div>
+                        <div style="font-size:0.8rem; color:#a0a0a0;">Selected Plan</div>
+                        <strong style="color:#ff5500;">${selectedOption.value}</strong>
+                    </div>
+                    <strong>${selectedOption.getAttribute('data-price')}</strong>
+                </div>
+            `;
+        }
+
+        document.getElementById('visa').addEventListener('input', function (e) {
+            let digits = e.target.value.replace(/\D/g, '').slice(0, 16);
+            e.target.value = digits.replace(/(.{4})/g, '$1 ').trim();
+        });
+
+        function confirmPayment(e) {
+            e.preventDefault();
+            const name = document.getElementById('full-name').value;
+
+            if (orderType === 'supplements') {
+                localStorage.removeItem('gym_cart'); // تفريغ السلة بعد الدفع
+                alert(`Thank you, ${name}! Your supplements order has been confirmed.`);
+            } else {
+                alert(`Thank you, ${name}! Your subscription to "${planSelect.value}" is confirmed.`);
+            }
+
+            window.location.href = 'index.html';
+        }
+    </script>
+
+</body>
+</html>

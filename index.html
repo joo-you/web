@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCTOPUS GYM | Strength & Fitness</title>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .nav-actions .cart-btn {
+    display: none;
+}
+        :root {
+            --bg-dark: #0d0d0d;
+            --bg-card: #161616;
+            --bg-card-hover: #1f1f1f;
+            --primary: #ff5500;
+            --primary-hover: #e04b00;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --border-color: #2a2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* ================= Navbar ================= */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 125px;;
+        }
+
+        nav ul li a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            position: relative;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .cart-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .cart-count {
+            background: var(--primary);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 50%;
+            margin-left: 5px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* ================= Hero Section ================= */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(13, 13, 13, 0.75), rgba(13, 13, 13, 0.9)), 
+                        url('gym.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--text-main);
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+        }
+
+        /* ================= Common Section Styles ================= */
+        section {
+            padding: 90px 8%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .section-header h2 span {
+            color: var(--primary);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ================= About Us ================= */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img {
+            position: relative;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 15px;
+            border: 2px solid var(--border-color);
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-box h4 {
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: 900;
+        }
+
+        .stat-box span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* ================= Coaches ================= */
+        .coaches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .coach-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+        }
+        .coach-cards {
+            background: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+             }
+
+        .coach-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+ .coach-cards:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+        .coach-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            
+    object-position: center 40%;;
+    display: block;
+        }
+        .coach-cards img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            
+    object-position: center 18%;;
+    display: block;
+        }
+
+        .coach-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .coach-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+
+        .coach-role {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .coach-socials {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .coach-socials a {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .coach-socials a:hover {
+            color: var(--primary);
+        }
+
+        /* ================= Supplements ================= */
+        .supplements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            border-color: var(--primary);
+            background: var(--bg-card-hover);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .product-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .product-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* ================= Subscriptions ================= */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .plan-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 40px 30px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .plan-card.popular {
+            border: 2px solid var(--primary);
+            transform: scale(1.03);
+        }
+
+        .badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .plan-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .plan-price {
+            font-size: 2.6rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .plan-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .plan-features li i {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        /* ================= Contact Us ================= */
+       .contact-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.contact-table th,
+.contact-table td {
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.95rem;
+    vertical-align: middle;
+}
+
+.contact-table th {
+    background-color: rgba(255, 85, 0, 0.14);
+    color: var(--primary);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.contact-table td:first-child {
+    color: var(--text-main);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.contact-table td:first-child i {
+    color: var(--primary);
+    margin-right: 10px;
+    width: 16px;
+    text-align: center;
+}
+
+.contact-table td:last-child {
+    color: var(--text-muted);
+}
+
+.contact-table tbody tr {
+    transition: background-color 0.25s ease;
+}
+
+.contact-table tbody tr:hover {
+    background-color: var(--bg-card-hover);
+}
+
+.contact-table tbody tr:last-child td {
+    border-bottom: none;
+}
+        /* ================= Footer ================= */
+        footer {
+            background: #080808;
+            padding: 30px 8%;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        /* ================= Modal (Shopping Cart) ================= */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 450px;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        #cart-items {
+            margin: 20px 0;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* ================= Responsive ================= */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            .hero-content h1 {
+                font-size: 2.3rem;
+            }
+            .about-grid, .contact-container {
+                grid-template-columns: 1fr;
+            }
+            .plan-card.popular {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <a href="#" class="logo"><i class="fas fa-dumbbell"></i> OCTOPUS <span>GYM</span></a>
+        <nav>
+            <ul>
+                <li><a href="#home">HOME</a></li>
+               
+                <li><a href="#coaches">COACHES</a></li>
+                <li><a href="#supplements">SUPPLEMENTS</a></li>
+              
+                <li><a href="#contact">CONTACT US</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <button class="cart-btn" onclick="openCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </button>
+         
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Build Your Ideal Body & Reach <span>Your Peak Potential</span></h1>
+            <p>We provide state-of-the-art gym equipment, certified elite trainers, and premium supplements to take your fitness to the next level.</p>
+            <div class="hero-btns">
+                <a href="#subscriptions" class="btn-primary">START NOW</a>
+                <a href="#about" class="btn-outline">About US</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about"style="background: linear-gradient(rgba(13, 13, 13, 0.75), rgba(13, 13, 13, 0.9)), 
+                        url('gym.jpg') center/cover no-repeat;">>
+        <div class="section-header">
+            <h2>About <span>Us</span></h2>
+            <p>More than just a gym—we are a dedicated community fueling your passion for health and strength.</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=800&q=80" alt="Gym Facility">
+            </div>
+            <div class="about-text">
+                <h3>Making Champions Since 2026</h3>
+                <p>At Octopus Gym, we offer a professional training environment equipped with world-class machinery for weightlifting, cardio, and functional fitness. Our mission is to help you break barriers and achieve real results.</p>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h4>1500+</h4>
+                        <span>Active Members</span>
+                    </div>
+                    <div class="stat-box">
+                        <h4>25+</h4>
+                        <span>Certified Coaches</span>
+                    </div>
+                    <div class="stat-box">
+                        <h4>120+</h4>
+                        <span>Modern Machines</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coaches Section -->
+    <section id="coaches" style="background: linear-gradient(rgba(13, 13, 13, 0.75), rgba(13, 13, 13, 0.9)), 
+                        url('gym.jpg') center/cover no-repeat;">
+        <div class="section-header">
+            <h2>Elite <span>Coaches</span></h2>
+            <p>A team of internationally certified experts ready to tailor your workout and nutrition plans.</p>
+        </div>
+        <div class="coaches-grid">
+            <div class="coach-cards">
+                <img src="mahmoud (2).jpeg" alt="Coach Mahmoud">
+                <div class="coach-info">
+                    <h3>Coach Mahmoud</h3>
+                    <span class="coach-role">Bodybuilding & Hypertrophy Coach</span>
+                    <div class="coach-socials">
+                      
+                        <a href="https://wa.me/+201206868285" target="_blank" rel="noopener noreferrer">
+    <i class="fab fa-whatsapp"></i>
+</a>
+                    </div>
+                </div>
+            </div>
+            <div class="coach-card">
+                <img src="shams.jpeg" alt="Coach shams">
+                <div class="coach-info">
+                    <h3>Coach Shams</h3>
+                    <span class="coach-role">Fitness & CrossFit Trainer</span>
+                    <div class="coach-socials">
+                       
+                      <a href="https://wa.me/+201508195848" target="_blank" rel="noopener noreferrer">
+    <i class="fab fa-whatsapp"></i>
+</a>
+                    </div>
+                </div>
+            </div>
+           
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Supplements Section -->
+    <section id="supplements"style="background: linear-gradient(rgba(13, 13, 13, 0.75), rgba(13, 13, 13, 0.9)), 
+                        url('gym.jpg') center/cover no-repeat;">>
+        <div class="section-header">
+            <h2>Supplements <span>Store</span></h2>
+            <p>100% authentic and certified supplements to accelerate muscle recovery and boost energy.</p>
+        </div>
+        <div class="supplements-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=600&q=80" alt="Whey Protein">
+                <div>
+                    <h3>Whey Protein Isolate</h3>
+                    <p>25g of pure protein per scoop to support lean muscle growth.</p>
+                </div>
+                <div>
+                    <div class="product-price">1,850 EGP</div>
+                    <button class="btn-primary" onclick="addToCart('Whey Protein Isolate', 1850)">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?auto=format&fit=crop&w=600&q=80" alt="Creatine">
+                <div>
+                    <h3>Creatine Monohydrate</h3>
+                    <p>Enhances explosive strength and endurance during intense workouts.</p>
+                </div>
+                <div>
+                    <div class="product-price">950 EGP</div>
+                    <button class="btn-primary" onclick="addToCart('Creatine Monohydrate', 950)">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="pre work out.jpg" alt="Pre-Workout">
+                <div>
+                    <h3>Pre-Workout Energy</h3>
+                    <p>Sharp mental focus and maximum energy before training with zero crash.</p>
+                </div>
+                <div>
+                    <div class="product-price">1,100 EGP</div>
+                    <button class="btn-primary" onclick="addToCart('Pre-Workout Energy', 1100)">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?auto=format&fit=crop&w=600&q=80" alt="BCAA">
+                <div>
+                    <h3>BCAA Amino Acids</h3>
+                    <p>Prevents muscle breakdown and speeds up post-workout recovery.</p>
+                </div>
+                <div>
+                    <div class="product-price">800 EGP</div>
+                    <button class="btn-primary" onclick="addToCart('BCAA Amino Acids', 800)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscriptions Section -->
+    <section id="subscriptions" style="background: linear-gradient(rgba(13, 13, 13, 0.75), rgba(13, 13, 13, 0.9)), 
+                        url('gym.jpg') center/cover no-repeat;">
+        <div class="section-header">
+            <h2>Membership <span>Plans</span></h2>
+            <p>Choose the plan that fits your fitness goals and budget, and start your transformation today.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="plan-card">
+                <h3>Basic Plan</h3>
+                <div class="plan-price">600 <span>EGP / month</span></div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> Unlimited gym access all week</li>
+                    <li><i class="fas fa-check"></i> Full access to weights & cardio zones</li>
+                    <li><i class="fas fa-check"></i> Free monthly InBody assessment</li>
+                    <li><i class="fas fa-times" style="color: #555;"></i> Private personal trainer follow-up</li>
+                </ul>
+                <a href="CHECK OUT.html?plan=Basic%20Plan" class="btn-primary" style="width: 100%;">Subscribe Now</a>
+            </div>
+
+            <div class="plan-card popular">
+                <span class="badge">Most Popular</span>
+                <h3>Pro Plan (3 Months)</h3>
+                <div class="plan-price">1,500 <span>EGP / 3 month</span></div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> All Basic Plan features included</li>
+                    <li><i class="fas fa-check"></i> Customized workout & nutrition plan</li>
+                    <li><i class="fas fa-check"></i> Free Sauna & Jacuzzi access</li>
+                    <li><i class="fas fa-check"></i> 2 free guest passes for friends</li>
+                </ul>
+              <a href="CHECK OUT.html?plan=Pro%20Plan%20(3%20Months)" class="btn-primary" style="width: 100%;">Subscribe Now</a>
+            </div>
+
+            <div class="plan-card">
+                <h3>Annual VIP Plan</h3>
+                <div class="plan-price">4,500 <span>EGP / year</span></div>
+                <ul class="plan-features">
+                    <li><i class="fas fa-check"></i> All Pro Plan features included</li>
+                    <li><i class="fas fa-check"></i> 10 free personal training sessions</li>
+                    <li><i class="fas fa-check"></i> 15% discount at the supplements store</li>
+                    <li><i class="fas fa-check"></i> Freeze membership for up to 2 months</li>
+                </ul>
+                <a href="CHECK OUT.html?plan=Annual%20VIP%20Plan" class="btn-primary" style="width: 100%;">Subscribe Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact"style="background: linear-gradient(rgba(13, 13, 13, 0.75), rgba(13, 13, 13, 0.9)), 
+                        url('gym.jpg') center/cover no-repeat;">>
+        <div class="section-header">
+            <h2>Contact <span>Us</span></h2>
+            <p>Have a question? Our customer support team is ready to help you anytime.</p>
+        </div>
+       
+
+            <div class="contact-container">
+    <div class="contact-info">
+       
+        <table border="3" style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+                <tr>
+                    <th style="padding: 10px;">Contact Method</th>
+                    <th style="padding: 10px;">Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="padding: 10px;"><i class="fas fa-map-marker-alt"></i> Location</td>
+                    <td style="padding: 10px; color: var(--text-muted);">BORG ALARAB, COLLEGE COMPLEX, SILICON WAHA</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;"><i class="fas fa-phone-alt"></i> Phone Number</td>
+                    <td style="padding: 10px; color: var(--text-muted);">01003573873</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px;"><i class="fas fa-clock"></i> Working Hours</td>
+                    <td style="padding: 10px; color: var(--text-muted);">Daily from 6:00 AM to 12:00 AM</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><STrong>DEVELOPED BY TEAM OCTOPUS</STrong></p>
+        <p>All Rights Reserved &copy; 2026 <strong>OCTOPUS GYM</strong></p>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCart()">&times;</span>
+            <h3>Shopping Cart</h3>
+            <div id="cart-items">
+                <p style="color: var(--text-muted);">Your cart is currently empty.</p>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 20px;">
+                <span>Total:</span>
+                <span id="cart-total" style="color: var(--primary);">0 EGP</span>
+            </div>
+            <button class="btn-primary" style="width: 100%;" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        // استرجاع السلة المحفوظة أو بدء سلة فارغة
+let cart = JSON.parse(localStorage.getItem('gym_cart')) || [];
+document.getElementById('cart-count').innerText = cart.length;
+
+function addToCart(name, price) {
+    cart.push({ name, price });
+    localStorage.setItem('gym_cart', JSON.stringify(cart));
+    document.getElementById('cart-count').innerText = cart.length;
+    alert(`"${name}" has been added to your cart!`);
+}
+
+function openCart() {
+    const modal = document.getElementById('cart-modal');
+    const itemsContainer = document.getElementById('cart-items');
+    const totalEl = document.getElementById('cart-total');
+
+    if (cart.length === 0) {
+        itemsContainer.innerHTML = '<p style="color: var(--text-muted);">Your cart is currently empty.</p>';
+        totalEl.innerText = '0 EGP';
+    } else {
+        let html = '';
+        let total = 0;
+        cart.forEach((item) => {
+            total += item.price;
+            html += `
+                <div class="cart-item">
+                    <span>${item.name}</span>
+                    <span>${item.price} EGP</span>
+                </div>
+            `;
+        });
+        itemsContainer.innerHTML = html;
+        totalEl.innerText = total + ' EGP';
+    }
+    modal.style.display = 'flex';
+}
+
+function closeCart() {
+    document.getElementById('cart-modal').style.display = 'none';
+}
+
+function checkout() {
+    if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+    }
+    // الانتقال إلى صفحة الدفع لعرض المكملات المختارة
+    window.location.href = 'CHECK OUT.html?type=supplements';
+}
+
+        function subscribe(planName) {
+            alert(`Awesome! You selected the "${planName}". Please fill out your details in the Contact Us section or visit our nearest branch to activate your membership.`);
+            window.location.href = 'CHECK OUT.html';
+        }
+
+        function submitContact(e) {
+            e.preventDefault();
+            alert('Thank you for contacting us! Our team will get back to you as soon as possible.');
+            e.target.reset();
+        }
+        // منع المتصفح من حفظ موضع التمرير السابق عند التحديث
+if (history.scrollRestoration) {
+    history.scrollRestoration = 'manual';
+}
+
+window.addEventListener('load', function () {
+    // إزالة أي هاش مثل #contact من الرابط والعودة الفورية لأعلى الصفحة
+    if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+
+    const htmlEl = document.documentElement;
+    const prevBehavior = htmlEl.style.scrollBehavior;
+    htmlEl.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    htmlEl.style.scrollBehavior = prevBehavior;
+});
+const cartBtn = document.querySelector('.nav-actions .cart-btn');
+const supplementsSection = document.getElementById('supplements');
+
+function updateCartVisibility() {
+    if (!cartBtn || !supplementsSection) return;
+
+    const rect = supplementsSection.getBoundingClientRect();
+    const isInSupplements = rect.top <= window.innerHeight * 0.6 && rect.bottom >= 120;
+
+    cartBtn.style.display = isInSupplements ? 'inline-flex' : 'none';
+}
+
+window.addEventListener('scroll', updateCartVisibility, { passive: true });
+window.addEventListener('load', updateCartVisibility);
+    </script>
+</body>
+</html>
+
